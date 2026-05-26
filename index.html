@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workshop 報名表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="poster-panel" aria-label="活動海報">
+      <div class="poster-frame">
+        <img src="assets/workshop-poster.png" alt="AI Workshop: Fun, Function and Future 活動海報">
+      </div>
+    </section>
+
+    <section class="form-panel" aria-label="報名資料">
+      <p class="eyebrow">AI Workshop Registration</p>
+      <h1 id="page-title">立即報名</h1>
+      <p class="intro-copy">
+        香港警察資訊及科技學會聯同 DotAI 合辦。名額有限，請填寫以下資料完成報名。
+      </p>
+
+      <div class="event-strip" aria-label="活動資料">
+        <div>
+          <span class="event-strip__label">日期</span>
+          <strong>2026年6月26日</strong>
+        </div>
+        <div>
+          <span class="event-strip__label">時間</span>
+          <strong>下午 7:00 - 8:30</strong>
+        </div>
+        <div>
+          <span class="event-strip__label">地點</span>
+          <strong>警察會所多用途室</strong>
+        </div>
+      </div>
+
+      <form id="registrationForm" novalidate>
+        <div class="field-group">
+          <label for="name">姓名 <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" data-error-for="name"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="phone">電話 / WhatsApp <span aria-hidden="true">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          <p class="field-error" data-error-for="phone"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+
+        <fieldset class="field-group member-field">
+          <legend>是否學會會員？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label class="radio-card">
+              <input type="radio" name="isMember" value="是" required>
+              <span>是，我是會員</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="isMember" value="否" required>
+              <span>否，我不是會員</span>
+            </label>
+          </div>
+          <p class="field-error" data-error-for="isMember"></p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="submit-button" type="submit">
+            <span class="button-text">提交報名</span>
+            <span class="button-loader" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

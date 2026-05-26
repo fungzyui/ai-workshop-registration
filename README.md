@@ -1,0 +1,86 @@
+# Simple Registration System
+
+一個簡單活動報名頁，收集姓名、電話 / WhatsApp、Email、是否學會會員，並透過 Google Apps Script 寫入 Google Sheets。
+
+## Files
+
+- `index.html`: 報名頁結構
+- `styles.css`: 頁面設計
+- `script.js`: 表格驗證及提交邏輯
+- `assets/workshop-poster.png`: AI Workshop 活動海報
+- `google-apps-script/Code.gs`: Google Apps Script 後端
+
+## 1. Create The Google Sheet
+
+1. 開啟 Google Sheets，建立一個新 spreadsheet。
+2. 將檔案命名，例如 `Registration Responses`。
+3. 在 Google Sheet 入面按 `Extensions` -> `Apps Script`。
+
+`Code.gs` 會自動建立名為 `Registrations` 的 sheet 分頁，並加上以下欄位：
+
+- Timestamp
+- Name
+- Phone  
+- Email
+- Is Member
+
+## 2. Add The Apps Script
+
+1. 在 Apps Script editor 入面，刪除原本的內容。
+2. 複製 `google-apps-script/Code.gs` 入去。
+3. 按 `Save project`。
+
+## 3. Deploy As A Web App
+
+1. 在 Apps Script editor 按 `Deploy` -> `New deployment`。
+2. 選擇部署類型：`Web app`。
+3. `Execute as` 選擇 `Me`。
+4. `Who has access` 選擇 `Anyone`。
+5. 按 `Deploy`，授權 Google account。
+6. 複製產生出來的 `Web app URL`。
+
+## 4. Connect The Form
+
+打開 `script.js`，將第一行：
+
+```js
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+```
+
+改成你的 Web app URL，例如：
+
+```js
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/your-deployment-id/exec";
+```
+
+## 5. Test Locally
+
+直接用瀏覽器打開 `index.html`，或者用簡單本地 server：
+
+```bash
+python3 -m http.server 8000
+```
+
+然後到：
+
+```text
+http://localhost:8000
+```
+
+測試流程：
+
+1. 不填資料直接提交，確認頁面會提示必填欄位。
+2. 填姓名、電話 / WhatsApp、Email、是否學會會員。
+3. 提交後見到成功訊息。
+4. 回到 Google Sheets，確認 `Registrations` 分頁有新 row。
+
+## Deployment Options
+
+這個 system 是靜態網頁，可以放到：
+
+- GitHub Pages
+- Vercel
+- Netlify
+- 任何支援 HTML/CSS/JS 的 web hosting
+
+每次修改 `google-apps-script/Code.gs` 後，記得在 Apps Script 建立新的 deployment version，或者更新現有 deployment。
