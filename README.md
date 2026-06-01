@@ -24,6 +24,8 @@
 - Email
 - Is Member
 
+系統會在收到 55 個有效報名後停止接受新提交。有效報名指 `Registrations` 分頁內有齊 Name、Phone、Email、Is Member 的 rows。測試或無效資料請從 Google Sheet 刪走，否則會佔用名額。
+
 ## 2. Add The Apps Script
 
 1. 在 Apps Script editor 入面，刪除原本的內容。
@@ -83,4 +85,4 @@ http://localhost:8000
 - Netlify
 - 任何支援 HTML/CSS/JS 的 web hosting
 
-每次修改 `google-apps-script/Code.gs` 後，記得在 Apps Script 建立新的 deployment version，或者更新現有 deployment。
+每次修改 `google-apps-script/Code.gs` 後，記得在 Apps Script 建立新的 deployment version，或者更新現有 deployment，後端改動才會生效。

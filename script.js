@@ -75,7 +75,9 @@ async function submitRegistration(data) {
   const result = await response.json();
 
   if (!response.ok || !result.ok) {
-    throw new Error(result.error || "Submission failed.");
+    const error = new Error(result.error || "Submission failed.");
+    error.code = result.code;
+    throw error;
   }
 
   return result;
@@ -100,7 +102,12 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     setStatus("已成功提交報名，多謝你！", "success");
   } catch (error) {
-    setStatus("暫時未能提交，請稍後再試或聯絡主辦方。", "error");
+    if (error.code === "QUOTA_FULL") {
+      setStatus("名額已滿，報名已截止。", "error");
+    } else {
+      setStatus("暫時未能提交，請稍後再試或聯絡主辦方。", "error");
+    }
+
     console.error(error);
   } finally {
     setLoading(false);

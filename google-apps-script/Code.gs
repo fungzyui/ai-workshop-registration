@@ -1,10 +1,32 @@
 const SHEET_NAME = "Registrations";
+const MAX_ENROLLMENTS = 55;
+const QUOTA_FULL_CODE = "QUOTA_FULL";
 
 function doPost(event) {
+  let lock;
+  let lockAcquired = false;
+
   try {
     const data = parseRequestBody(event);
     const validated = validateRegistration(data);
+
+    lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    lockAcquired = true;
+
     const sheet = getRegistrationSheet();
+    const currentEnrollments = getEnrollmentCount(sheet);
+
+    if (currentEnrollments >= MAX_ENROLLMENTS) {
+      return jsonResponse({
+        ok: false,
+        code: QUOTA_FULL_CODE,
+        error: "Enrollment quota is full.",
+        maxEnrollments: MAX_ENROLLMENTS,
+        currentEnrollments,
+        remaining: 0,
+      });
+    }
 
     sheet.appendRow([
       new Date(),
@@ -17,6 +39,9 @@ function doPost(event) {
     return jsonResponse({
       ok: true,
       message: "Registration saved.",
+      maxEnrollments: MAX_ENROLLMENTS,
+      currentEnrollments: currentEnrollments + 1,
+      remaining: Math.max(MAX_ENROLLMENTS - currentEnrollments - 1, 0),
     });
   } catch (error) {
     return jsonResponse(
@@ -26,13 +51,24 @@ function doPost(event) {
       },
       400
     );
+  } finally {
+    if (lockAcquired) {
+      lock.releaseLock();
+    }
   }
 }
 
 function doGet() {
+  const sheet = getRegistrationSheet();
+  const currentEnrollments = getEnrollmentCount(sheet);
+
   return jsonResponse({
     ok: true,
     message: "Registration endpoint is running.",
+    maxEnrollments: MAX_ENROLLMENTS,
+    currentEnrollments,
+    remaining: Math.max(MAX_ENROLLMENTS - currentEnrollments, 0),
+    isFull: currentEnrollments >= MAX_ENROLLMENTS,
   });
 }
 
@@ -96,6 +132,25 @@ function ensureHeaderRow(sheet) {
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.setFrozenRows(1);
   }
+}
+
+function getEnrollmentCount(sheet) {
+  const lastRow = sheet.getLastRow();
+
+  if (lastRow <= 1) {
+    return 0;
+  }
+
+  const rows = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
+
+  return rows.filter(function (row) {
+    const name = String(row[1] || "").trim();
+    const phone = String(row[2] || "").trim();
+    const email = String(row[3] || "").trim();
+    const isMember = String(row[4] || "").trim();
+
+    return name && phone && email && isMember;
+  }).length;
 }
 
 function jsonResponse(payload) {
