@@ -1,4 +1,5 @@
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoZSTgqfS1xtpQDI9src2dWXn-7X2vZi_Zs-hw00tsw4W7Z9xZlYwJuPTa2HkXhjJM/exec";
+const REGISTRATION_CLOSED = true;
 
 const form = document.querySelector("#registrationForm");
 const submitButton = form.querySelector(".submit-button");
@@ -27,6 +28,15 @@ function setLoading(isLoading) {
 function setStatus(message, type = "") {
   formStatus.textContent = message;
   formStatus.className = `form-status${type ? ` is-${type}` : ""}`;
+}
+
+function closeRegistrationForm() {
+  form.classList.add("is-closed");
+  Array.from(form.elements).forEach((element) => {
+    element.disabled = true;
+  });
+  submitButton.querySelector(".button-text").textContent = "報名已截止";
+  setStatus("名額已滿，報名已截止。", "error");
 }
 
 function getFormData() {
@@ -85,6 +95,12 @@ async function submitRegistration(data) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (REGISTRATION_CLOSED) {
+    setStatus("名額已滿，報名已截止。", "error");
+    return;
+  }
+
   setStatus("");
 
   const data = getFormData();
@@ -113,3 +129,7 @@ form.addEventListener("submit", async (event) => {
     setLoading(false);
   }
 });
+
+if (REGISTRATION_CLOSED) {
+  closeRegistrationForm();
+}
