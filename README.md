@@ -1,14 +1,19 @@
 # Simple Registration System
 
 一個簡單活動報名頁，收集姓名、電話 / WhatsApp、Email、是否學會會員，並透過 Google Apps Script 寫入 Google Sheets。
+另附一份**課後意見問卷**（`survey.html`），收集參加者意見及對將來課程方向嘅興趣。
 
 ## Files
 
 - `index.html`: 報名頁結構
 - `styles.css`: 頁面設計
 - `script.js`: 表格驗證及提交邏輯
+- `survey.html`: 課後意見問卷結構
+- `survey.css`: 問卷設計
+- `survey.js`: 問卷驗證及提交邏輯
 - `assets/workshop-poster.png`: AI Workshop 活動海報
-- `google-apps-script/Code.gs`: Google Apps Script 後端
+- `google-apps-script/Code.gs`: 報名表 Google Apps Script 後端
+- `google-apps-script/SurveyCode.gs`: 意見問卷 Google Apps Script 後端
 
 ## 1. Create The Google Sheet
 
@@ -86,3 +91,25 @@ http://localhost:8000
 - 任何支援 HTML/CSS/JS 的 web hosting
 
 每次修改 `google-apps-script/Code.gs` 後，記得在 Apps Script 建立新的 deployment version，或者更新現有 deployment，後端改動才會生效。
+
+## Survey (課後意見問卷)
+
+`survey.html` 係一份獨立嘅課後問卷，收集：
+
+- 整體滿意度、內容幫助程度、內容深淺（評分題）
+- **有興趣嘅將來課程主題**（可多選 + 自由填寫）—— 用嚟參考將來課程方向
+- 偏好課程深度、上課形式、時段、付費意願
+- 自由意見，以及（可選）留低 Email 收將來課程通知
+
+設定步驟同報名表一樣，但用獨立後端：
+
+1. 喺同一個（或另開一個）Google Sheet 的 Apps Script，將 `google-apps-script/SurveyCode.gs` 內容貼入去並 Deploy 成 Web app。後端會自動建立名為 `Survey` 嘅分頁。
+2. 將產生嘅 Web app URL 填入 `survey.js` 第一行：
+
+   ```js
+   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/your-survey-deployment-id/exec";
+   ```
+
+3. 將問卷連結（`survey.html`）喺 Workshop 之後經 WhatsApp / Email 派俾參加者。
+
+> 提示：報名表同問卷係兩個獨立 Apps Script 部署。如果想放喺同一個 Google Sheet，可以喺同一個 Apps Script project 內分開兩個 `.gs` 檔，但每個 Web app deployment 只會有一個 `doPost`，所以建議報名同問卷各自用一個 deployment（可以係同一 spreadsheet 的兩個 project，或兩個 spreadsheet）。
