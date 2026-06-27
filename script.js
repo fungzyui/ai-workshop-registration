@@ -116,7 +116,7 @@ form.addEventListener("submit", async (event) => {
     setLoading(true);
     await submitRegistration(data);
     form.reset();
-    setStatus("已成功提交報名，多謝你！", "success");
+    setStatus("已成功提交報名，多謝你！活動後歡迎填寫意見問卷：survey.html", "success");
   } catch (error) {
     if (error.code === "QUOTA_FULL") {
       setStatus("名額已滿，報名已截止。", "error");

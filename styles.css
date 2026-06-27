@@ -156,11 +156,31 @@ h1 {
   text-shadow: 0 0 18px rgba(255, 225, 93, 0.26);
 }
 
-.closed-notice p:last-child {
+.closed-notice p:last-of-type {
   position: relative;
   margin: 0.55rem 0 0;
   color: #d8e4ff;
   line-height: 1.65;
+}
+
+.survey-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.95rem;
+  padding: 0.7rem 1.25rem;
+  color: #071025;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--gold), #6df6ff 60%, #8c5cff);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.survey-link:hover {
+  box-shadow: 0 16px 32px rgba(53, 215, 255, 0.26), 0 0 24px rgba(140, 92, 255, 0.22);
+  transform: translateY(-1px);
 }
 
 .event-strip {

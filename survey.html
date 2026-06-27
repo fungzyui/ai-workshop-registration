@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Workshop 意見問卷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@500;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="survey.css">
+</head>
+<body>
+  <main class="survey-shell">
+    <header class="survey-head">
+      <p class="eyebrow">AI Workshop · Feedback</p>
+      <h1>課後意見問卷</h1>
+      <p class="intro-copy">
+        多謝你參加是次 AI Workshop！請花約 2 分鐘填寫以下問卷。
+        你嘅意見會幫助我哋了解大家有興趣嘅方向，作為將來舉辦課程嘅參考。
+      </p>
+    </header>
+
+    <form id="surveyForm" class="survey-card" novalidate>
+      <!-- A. 整體評價 -->
+      <section class="block">
+        <p class="block-title">A · 整體評價</p>
+
+        <fieldset class="field-group">
+          <legend>1. 你對是次 Workshop 嘅整體滿意度？ <span aria-hidden="true">*</span></legend>
+          <div class="scale-row" data-scale>
+            <label class="scale-card"><input type="radio" name="overall" value="5" required><span>非常滿意</span></label>
+            <label class="scale-card"><input type="radio" name="overall" value="4"><span>滿意</span></label>
+            <label class="scale-card"><input type="radio" name="overall" value="3"><span>一般</span></label>
+            <label class="scale-card"><input type="radio" name="overall" value="2"><span>不滿意</span></label>
+            <label class="scale-card"><input type="radio" name="overall" value="1"><span>非常不滿意</span></label>
+          </div>
+          <p class="field-error" data-error-for="overall"></p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>2. 課堂內容對你嘅幫助程度？ <span aria-hidden="true">*</span></legend>
+          <div class="scale-row" data-scale>
+            <label class="scale-card"><input type="radio" name="helpfulness" value="5" required><span>非常有用</span></label>
+            <label class="scale-card"><input type="radio" name="helpfulness" value="4"><span>有用</span></label>
+            <label class="scale-card"><input type="radio" name="helpfulness" value="3"><span>普通</span></label>
+            <label class="scale-card"><input type="radio" name="helpfulness" value="2"><span>幫助不大</span></label>
+            <label class="scale-card"><input type="radio" name="helpfulness" value="1"><span>沒有幫助</span></label>
+          </div>
+          <p class="field-error" data-error-for="helpfulness"></p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>3. 你覺得內容嘅深淺程度？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row three">
+            <label class="radio-card"><input type="radio" name="difficulty" value="太淺" required><span>太淺易</span></label>
+            <label class="radio-card"><input type="radio" name="difficulty" value="啱啱好"><span>啱啱好</span></label>
+            <label class="radio-card"><input type="radio" name="difficulty" value="太深"><span>太深奧</span></label>
+          </div>
+          <p class="field-error" data-error-for="difficulty"></p>
+        </fieldset>
+      </section>
+
+      <!-- B. 興趣方向 -->
+      <section class="block">
+        <p class="block-title">B · 將來課程方向</p>
+
+        <fieldset class="field-group">
+          <legend>4. 你最想喺將來課程學到邊啲 AI 主題？（可多選） <span aria-hidden="true">*</span></legend>
+          <div class="check-grid">
+            <label class="check-card"><input type="checkbox" name="interests" value="生成式 AI 入門（ChatGPT / Claude 等）"><span>生成式 AI 入門（ChatGPT / Claude）</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="提示工程 Prompt Engineering"><span>提示工程 Prompt Engineering</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 文書自動化（Word / Excel / PPT）"><span>AI 文書自動化（Word / Excel / PPT）</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 繪圖與設計"><span>AI 繪圖與設計</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 影片與音訊製作"><span>AI 影片與音訊製作</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 寫作與內容創作"><span>AI 寫作與內容創作</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="數據分析與報表"><span>數據分析與報表</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI Agent / 自動化工作流程"><span>AI Agent / 自動化工作流程</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 程式編寫入門"><span>AI 程式編寫入門</span></label>
+            <label class="check-card"><input type="checkbox" name="interests" value="AI 與資訊保安 / 私隱"><span>AI 與資訊保安 / 私隱</span></label>
+          </div>
+          <p class="field-error" data-error-for="interests"></p>
+          <input id="interestsOther" name="interestsOther" type="text" class="other-input" placeholder="其他主題（自由填寫，可留空）" autocomplete="off">
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>5. 你偏好嘅課程深度？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row three">
+            <label class="radio-card"><input type="radio" name="depth" value="入門基礎" required><span>入門基礎</span></label>
+            <label class="radio-card"><input type="radio" name="depth" value="進階應用"><span>進階應用</span></label>
+            <label class="radio-card"><input type="radio" name="depth" value="實戰專題"><span>實戰專題</span></label>
+          </div>
+          <p class="field-error" data-error-for="depth"></p>
+        </fieldset>
+      </section>
+
+      <!-- C. 形式偏好 -->
+      <section class="block">
+        <p class="block-title">C · 上課形式偏好</p>
+
+        <fieldset class="field-group">
+          <legend>6. 你偏好邊種上課形式？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="format" value="現場實體" required><span>現場實體</span></label>
+            <label class="radio-card"><input type="radio" name="format" value="網上直播"><span>網上直播</span></label>
+            <label class="radio-card"><input type="radio" name="format" value="混合模式"><span>混合模式</span></label>
+            <label class="radio-card"><input type="radio" name="format" value="錄影重溫"><span>錄影重溫</span></label>
+          </div>
+          <p class="field-error" data-error-for="format"></p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>7. 你偏好邊個時段？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="timeslot" value="平日晚上" required><span>平日晚上</span></label>
+            <label class="radio-card"><input type="radio" name="timeslot" value="週末日間"><span>週末日間</span></label>
+            <label class="radio-card"><input type="radio" name="timeslot" value="週末晚上"><span>週末晚上</span></label>
+            <label class="radio-card"><input type="radio" name="timeslot" value="午膳時間"><span>午膳時間</span></label>
+          </div>
+          <p class="field-error" data-error-for="timeslot"></p>
+        </fieldset>
+
+        <fieldset class="field-group">
+          <legend>8. 你願意付費參加更深入嘅課程嗎？ <span aria-hidden="true">*</span></legend>
+          <div class="radio-row three">
+            <label class="radio-card"><input type="radio" name="pay" value="只參加免費課程" required><span>只參加免費</span></label>
+            <label class="radio-card"><input type="radio" name="pay" value="願付少量費用"><span>願付少量費用</span></label>
+            <label class="radio-card"><input type="radio" name="pay" value="願為優質內容付費"><span>願為優質內容付費</span></label>
+          </div>
+          <p class="field-error" data-error-for="pay"></p>
+        </fieldset>
+      </section>
+
+      <!-- D. 其他 -->
+      <section class="block">
+        <p class="block-title">D · 其他意見</p>
+
+        <div class="field-group">
+          <label for="comments">9. 你最大嘅得着，或者想我哋改進嘅地方？（自由填寫）</label>
+          <textarea id="comments" name="comments" rows="4" placeholder="歡迎留低你嘅意見……"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="email">10. 想收到將來課程通知？請留低 Email（可留空）</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="your@email.com">
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="submit-button" type="submit">
+          <span class="button-text">提交問卷</span>
+          <span class="button-loader" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div id="thankYou" class="thank-you" role="alert" hidden>
+      <p class="thank-you__label">Thank You</p>
+      <h2>多謝你嘅寶貴意見！</h2>
+      <p>我哋會參考你嘅回應，籌備更切合大家需要嘅 AI 課程。</p>
+    </div>
+  </main>
+
+  <script src="survey.js"></script>
+</body>
+</html>
